@@ -1,6 +1,6 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useQueryClient } from '@tanstack/react-query';
-import { ArrowRightIcon } from 'lucide-react';
+import { cn } from 'cn';
 import { useForm } from 'react-hook-form';
 
 import { useAuth } from '@shared/context';
@@ -63,7 +63,6 @@ export function LoginForm() {
             autoCapitalize="none"
             spellCheck={false}
             maxLength={64}
-            placeholder="Ваш логин"
             aria-invalid={Boolean(errors.login)}
             aria-describedby={errors.login ? 'login-error' : undefined}
             disabled={mutation.isPending}
@@ -82,7 +81,6 @@ export function LoginForm() {
             type="password"
             autoComplete="current-password"
             maxLength={128}
-            placeholder="Введите пароль"
             aria-invalid={Boolean(errors.password)}
             aria-describedby={errors.password ? 'password-error' : undefined}
             disabled={mutation.isPending}
@@ -98,10 +96,16 @@ export function LoginForm() {
         </Alert>
       )}
 
-      <Button className="w-full" disabled={mutation.isPending} size="lg" type="submit">
+      <Button
+        className={cn(
+          'w-full font-semibold transition-colors hover:bg-primary/90',
+          'active:not-aria-[haspopup]:translate-y-0 motion-reduce:transition-none',
+        )}
+        disabled={mutation.isPending}
+        type="submit"
+      >
         {mutation.isPending ? <Spinner aria-label="Выполняется вход" data-icon="inline-start" /> : null}
         {mutation.isPending ? 'Входим…' : 'Войти'}
-        {!mutation.isPending && <ArrowRightIcon data-icon="inline-end" />}
       </Button>
     </form>
   );

@@ -13,7 +13,7 @@ export function StageDetails({ stage }: Readonly<StageDetailsProperties>) {
   return (
     <dl className="grid min-h-24 grid-cols-2 gap-3 p-4 md:grid-cols-[1fr_1.3fr_1fr]">
       <div className="flex min-w-0 flex-col gap-2">
-        <dt className="text-xs text-muted-foreground">Объект · клиент</dt>
+        <dt className="text-xs text-muted-foreground">Клиент</dt>
         <dd className="text-sm font-semibold wrap-anywhere">{stage.projectOwnerName}</dd>
       </div>
       <div className="flex min-w-0 flex-col gap-1 md:border-l md:pl-4">

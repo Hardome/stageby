@@ -15,7 +15,7 @@ const badgeVariants = tv({
   ],
   variants: {
     variant: {
-      success: 'border-success-border bg-success-subtle text-success',
+      success: 'border-success-border bg-success-subtle text-success-text',
       caution: 'border-caution-border bg-caution text-caution-foreground',
       warning: 'border-warning-border bg-warning-subtle text-warning-foreground',
       default: 'bg-primary text-primary-foreground [a]:hover:bg-primary/80',

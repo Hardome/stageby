@@ -20,40 +20,48 @@ export function CreateUserForm({ managerId, search }: Readonly<CreateUserFormPro
     managerId,
     search,
   );
+  const isDisabled = mutation.isPending || isLoading;
 
   return (
     <FormProvider {...form}>
-      <form className="flex flex-col gap-4" noValidate onSubmit={(event) => void submit(event)}>
-        <FieldGroup>
-          <ProfileFields disabled={mutation.isPending || isLoading} />
+      <form className="flex flex-col gap-6" noValidate onSubmit={(event) => void submit(event)}>
+        <FieldGroup className="gap-3">
+          <ProfileFields disabled={isDisabled} />
           <ControlledTextField
             name="login"
             id="user-login"
-            label="Логин"
+            label="Логин (нельзя изменить после создания пользователя)"
             autoComplete="off"
             autoCapitalize="none"
             spellCheck={false}
             maxLength={64}
-            disabled={mutation.isPending || isLoading}
+            disabled={isDisabled}
             error={errors.login?.type === 'server' ? errors.login.message : loginValidationMessage}
           />
-          <FieldDescription>Логин нельзя изменить после создания пользователя.</FieldDescription>
-          <PasswordFields disabled={mutation.isPending || isLoading} />
+          <PasswordFields disabled={isDisabled} />
         </FieldGroup>
-        <FieldDescription>
-          Имя, логин, роль и телефон сохраняются в этой вкладке до создания пользователя или выхода из аккаунта. Пароль
-          не сохраняется.
-        </FieldDescription>
-        <FormActions pending={mutation.isPending} disabled={isLoading} search={search} label="Создать пользователя" />
-        <Button
-          type="button"
-          variant="ghost"
-          className="min-h-11 self-start"
-          disabled={mutation.isPending || isLoading}
-          onClick={clearDraft}
-        >
-          Очистить черновик
-        </Button>
+        <div className="flex flex-col gap-3 border-t pt-4">
+          <FieldDescription>
+            Черновик хранится в этой вкладке до создания пользователя или выхода из аккаунта. Пароль не сохраняется.
+          </FieldDescription>
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+            <FormActions
+              pending={mutation.isPending}
+              disabled={isLoading}
+              search={search}
+              label="Создать пользователя"
+            />
+            <Button
+              type="button"
+              variant="ghost"
+              className="min-h-11 self-start text-sm font-medium"
+              disabled={isDisabled}
+              onClick={clearDraft}
+            >
+              Очистить черновик
+            </Button>
+          </div>
+        </div>
       </form>
     </FormProvider>
   );

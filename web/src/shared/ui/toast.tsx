@@ -40,7 +40,7 @@ function ToastList() {
                 'text-popover-foreground shadow-lg data-[type=error]:border-destructive-border',
                 'data-[type=error]:bg-destructive-subtle data-[type=error]:text-destructive',
                 'data-[type=success]:border-success-border data-[type=success]:bg-success-subtle',
-                'data-[type=success]:text-success',
+                'data-[type=success]:text-success-text',
                 '[transform:translateX(var(--toast-swipe-movement-x))_translateY(var(--toast-swipe-movement-y))]',
               )}
             >

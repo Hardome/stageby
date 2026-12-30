@@ -46,7 +46,7 @@ export function StageChecklist({ stageId, itemLink, editorLink }: Readonly<Stage
           <CardAction>
             <div className="flex flex-wrap items-center gap-2">
               <Badge variant="secondary">
-                {query.data.items.filter((item) => item.isCompleted).length} / {query.data.items.length}
+                Выполнено {query.data.items.filter((item) => item.isCompleted).length} из {query.data.items.length}
               </Badge>
               {editorLink}
             </div>

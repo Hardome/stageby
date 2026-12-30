@@ -73,6 +73,7 @@
   --color-surface-inverse-accent: var(--surface-inverse-accent);
   --color-surface-inverse-border: var(--surface-inverse-border);
   --color-success: var(--success);
+  --color-success-text: var(--success-text);
   --color-success-foreground: var(--success-foreground);
   --color-success-subtle: var(--success-subtle);
   --color-success-border: var(--success-border);

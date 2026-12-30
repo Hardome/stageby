@@ -1,3 +1,5 @@
+import { cn } from 'cn';
+
 import { Alert, AlertDescription } from '@shared/ui/alert';
 import { Button } from '@shared/ui/button';
 import { Field, FieldError, FieldGroup, FieldLabel } from '@shared/ui/field';
@@ -34,7 +36,6 @@ export function PasswordResetForm() {
             autoComplete="username"
             autoCapitalize="none"
             spellCheck={false}
-            placeholder="Ваш логин"
             aria-invalid={Boolean(loginError)}
             aria-describedby={loginError ? 'reset-login-error' : undefined}
             disabled={pending}
@@ -52,7 +53,14 @@ export function PasswordResetForm() {
           <AlertDescription>{error}</AlertDescription>
         </Alert>
       )}
-      <Button className="w-full" disabled={pending} size="lg" type="submit">
+      <Button
+        className={cn(
+          'w-full font-semibold transition-colors hover:bg-primary/90',
+          'active:not-aria-[haspopup]:translate-y-0 motion-reduce:transition-none',
+        )}
+        disabled={pending}
+        type="submit"
+      >
         {pending && <Spinner aria-label="Отправка запроса" data-icon="inline-start" />}
         {pending ? 'Отправляем…' : 'Запросить новый пароль'}
       </Button>

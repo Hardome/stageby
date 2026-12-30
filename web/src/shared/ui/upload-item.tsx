@@ -29,7 +29,7 @@ export function UploadItem<T extends UploadItemModel>({
   return (
     <li className="flex min-w-0 flex-wrap items-center gap-3 rounded-(--radius-control) border p-3">
       {item.status === 'uploading' && <Spinner />}
-      {item.status === 'uploaded' && <FileCheckIcon aria-hidden="true" className="size-5 shrink-0 text-success" />}
+      {item.status === 'uploaded' && <FileCheckIcon aria-hidden="true" className="size-5 shrink-0 text-success-text" />}
       {item.status === 'failed' && <FileTextIcon aria-hidden="true" className="size-5 shrink-0" />}
       <div className="min-w-0 flex-1">
         {onOpen ? (
