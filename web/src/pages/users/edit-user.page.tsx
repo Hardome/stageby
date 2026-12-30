@@ -7,11 +7,7 @@ export function EditUserPage() {
   const { userId } = useParams({ from: '/_auth/users/$userId/edit' });
 
   return (
-    <UserFormLayout
-      title="Редактировать пользователя"
-      description="Контакты, роль и активность учётной записи."
-      search={search}
-    >
+    <UserFormLayout title="Редактировать пользователя" search={search}>
       <UserEditor userId={userId} search={search} mode="edit" />
     </UserFormLayout>
   );

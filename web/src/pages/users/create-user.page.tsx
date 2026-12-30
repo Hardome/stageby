@@ -8,11 +8,7 @@ export function CreateUserPage() {
   const { user } = useAuth();
 
   return (
-    <UserFormLayout
-      title="Создать пользователя"
-      description="Новый сотрудник получит доступ по логину и паролю."
-      search={search}
-    >
+    <UserFormLayout title="Новый пользователь" search={search}>
       {user && <CreateUserForm key={user.id} managerId={user.id} search={search} />}
     </UserFormLayout>
   );

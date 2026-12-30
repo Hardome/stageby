@@ -20,8 +20,8 @@ export function EditUserForm({ user, search }: Readonly<EditUserFormProperties>)
 
   return (
     <FormProvider {...form}>
-      <form className="flex flex-col gap-4" noValidate onSubmit={(event) => void form.handleSubmit(submit)(event)}>
-        <FieldGroup>
+      <form className="flex flex-col gap-6" noValidate onSubmit={(event) => void form.handleSubmit(submit)(event)}>
+        <FieldGroup className="gap-3">
           <ProfileFields disabled={mutation.isPending} />
           <Field orientation="horizontal" data-disabled={mutation.isPending}>
             <Controller
@@ -40,12 +40,14 @@ export function EditUserForm({ user, search }: Readonly<EditUserFormProperties>)
               Активный пользователь
             </FieldLabel>
           </Field>
+        </FieldGroup>
+        <div className="flex flex-col gap-3 border-t pt-4">
           <FieldDescription>
             Смена роли или деактивация завершит все сессии пользователя. Если вы изменяете свой аккаунт, потребуется
             войти снова.
           </FieldDescription>
-        </FieldGroup>
-        <FormActions pending={mutation.isPending} disabled={!form.formState.isDirty} search={search} />
+          <FormActions pending={mutation.isPending} disabled={!form.formState.isDirty} search={search} />
+        </div>
       </form>
     </FormProvider>
   );

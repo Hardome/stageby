@@ -17,8 +17,8 @@ const alertVariants = tv({
         '*:data-[slot=alert-description]:text-warning-foreground *:[svg]:text-current',
       ],
       success: [
-        'border-success-border bg-success-subtle text-success',
-        '*:data-[slot=alert-description]:text-success *:[svg]:text-current',
+        'border-success-border bg-success-subtle text-success-text',
+        '*:data-[slot=alert-description]:text-success-text *:[svg]:text-current',
       ],
       default: 'bg-card text-card-foreground',
       destructive: [

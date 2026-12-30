@@ -40,7 +40,7 @@ describe('working checklist', () => {
     });
   }
 
-  it('sorts items and displays rework comments and photo states without progress', async () => {
+  it('sorts items and displays completion count, rework comments and photo states without a progress bar', async () => {
     const { checklist } = editStage();
     const first = checklist.items[0];
     if (!first) throw new Error('Отсутствует тестовый пункт');
@@ -61,7 +61,7 @@ describe('working checklist', () => {
       '/photos/2',
       '/photos/3',
     ]);
-    expect(container).not.toHaveTextContent('Выполнено 1 из 3');
+    expect(container).toHaveTextContent('Выполнено 1 из 3');
     expect(container.querySelector('progress')).toBeNull();
     expect(container).toHaveTextContent('Фото не приложены');
     expect(container).toHaveTextContent('Фото: 2');

@@ -1,6 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router';
 
-import { PasswordResetPage } from '@pages/password-reset/password-reset.page';
+import { PasswordResetPage } from '@pages/auth';
 
 export const Route = createFileRoute('/_public/password-reset')({
   component: PasswordResetPage,

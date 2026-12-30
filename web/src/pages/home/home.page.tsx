@@ -51,7 +51,7 @@ export function HomePage() {
             </div>
           </div>
           <Field className="w-full sm:w-64">
-            <FieldLabel htmlFor="dashboard-through">План по деньгам к дате</FieldLabel>
+            <FieldLabel htmlFor="dashboard-through">Финансы к дате</FieldLabel>
             <DatePicker
               id="dashboard-through"
               showClearButton={false}

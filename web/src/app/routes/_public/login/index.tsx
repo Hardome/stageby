@@ -1,6 +1,6 @@
 import { createFileRoute, Navigate } from '@tanstack/react-router';
 
-import { LoginPage } from '@pages/login/login.page';
+import { LoginPage } from '@pages/auth';
 import { useAuth } from '@shared/context';
 import { loginSearch, roleHome } from '@shared/lib';
 

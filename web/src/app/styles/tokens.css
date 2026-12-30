@@ -42,6 +42,7 @@
   --surface-inverse-accent: #2b313a;
   --surface-inverse-border: #2b313a;
   --success: #2f6f63;
+  --success-text: var(--success);
   --success-foreground: #ffffff;
   --success-subtle: #effaf3;
   --success-border: #bfe4cc;
@@ -135,9 +136,10 @@
   --surface-inverse-accent: #2b313a;
   --surface-inverse-border: #2b313a;
   --success: #2f6f63;
+  --success-text: #a2dcc8;
   --success-foreground: #ffffff;
-  --success-subtle: #effaf3;
-  --success-border: #bfe4cc;
+  --success-subtle: #243c35;
+  --success-border: #4f7064;
   --success-hover: #2f6f63;
   --destructive-subtle: #fdece7;
   --destructive-border: #e3ada0;

@@ -10,7 +10,7 @@ import type { UsersSearch } from '../model/types';
 
 interface UserFormLayoutProperties extends PropsWithChildren {
   title: string;
-  description: string;
+  description?: string;
   search: UsersSearch;
 }
 
@@ -31,7 +31,7 @@ export function UserFormLayout({ title, description, search, children }: Readonl
             <CardTitle>
               <h1 className="text-2xl font-bold">{title}</h1>
             </CardTitle>
-            <CardDescription>{description}</CardDescription>
+            {description && <CardDescription>{description}</CardDescription>}
           </CardHeader>
           <CardContent>{children}</CardContent>
         </Card>
