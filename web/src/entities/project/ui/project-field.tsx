@@ -21,7 +21,7 @@ export function ProjectField({ name, label, required, ...properties }: Readonly<
     <Field data-invalid={Boolean(error)}>
       <FieldLabel htmlFor={id}>
         {label}
-        {required && <span className="text-destructive">*</span>}
+        {required && <span className="text-destructive-text">*</span>}
       </FieldLabel>
       <Input
         {...register(name)}

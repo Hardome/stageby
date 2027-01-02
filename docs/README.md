@@ -30,6 +30,8 @@
 
 ## Руководства, решения и отчёты
 
+- [Сравнение экранов с main, замечания и согласование](guides/visual-review.md)
+
 - [Конфигурация API, S3 и авторизация](guides/api-configuration.md)
 - [Структура инфраструктуры и назначение команд](../infrastructure/README.md)
 - [Доступ с телефона и демо через Quick Tunnel](guides/local-demo.md)

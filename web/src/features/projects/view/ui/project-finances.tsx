@@ -22,7 +22,7 @@ export function ProjectFinances({ finances }: Readonly<ProjectFinancesProperties
         <div className="flex flex-wrap items-center justify-between gap-3">
           <CardTitle>
             <h2 className="flex items-center gap-2">
-              <WalletIcon className="size-5 text-primary-text" aria-hidden="true" />
+              <WalletIcon className="size-5 text-primary" aria-hidden="true" />
               Финансы объекта
             </h2>
           </CardTitle>

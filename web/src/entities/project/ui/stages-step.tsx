@@ -32,7 +32,7 @@ export function StagesStep({ stages, isLocked, registerErrorGroup, exclusionReas
             htmlFor={`include-${stage.type}`}
             className={cn(
               'min-h-14 min-w-0 rounded-(--radius-control) border px-4 py-3 transition-colors',
-              'has-[:focus-visible]:border-ring has-[:focus-visible]:ring-3 has-[:focus-visible]:ring-ring/50',
+              'has-[:focus-visible]:border-ring has-[:focus-visible]:ring-3 has-[:focus-visible]:ring-ring',
               stage.enabled && 'border-control-border bg-muted',
               isLocked || (stage.enabled && typeof exclusionReasons?.[index] === 'string')
                 ? 'cursor-not-allowed'

@@ -1,0 +1,418 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #e8e9eb;
+  color: #19222c;
+  font:
+    14px / 1.35 "Segoe UI",
+    sans-serif;
+  --cut: 50%;
+}
+
+/* Панель оценки остаётся на экране при прокрутке длинных страниц. */
+main {
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+header,
+nav,
+footer,
+.labels {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 20px;
+  flex-wrap: wrap;
+  background: #fff;
+}
+
+header {
+  background: #1c2128;
+  color: white;
+}
+
+header b {
+  font-size: 21px;
+  letter-spacing: -0.7px;
+}
+
+b i {
+  color: #e8823a;
+  font-style: normal;
+}
+
+small {
+  color: #c6cdd6;
+  font-size: 13px;
+}
+
+button,
+select {
+  font: inherit;
+  background: white;
+  color: #1c2128;
+  border: 1px solid #c8cdd3;
+  padding: 8px 11px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+button:hover,
+select:hover {
+  background: #fff1e6;
+}
+
+button[aria-pressed="true"] {
+  background: #222831;
+  color: white;
+  border-color: #222831;
+}
+
+#screen {
+  width: min(360px, 100%);
+  font-weight: 600;
+}
+
+header span {
+  margin-left: auto;
+}
+
+nav {
+  border-bottom: 1px solid #d5d9de;
+  gap: 6px;
+}
+
+#slider {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: 10px;
+}
+
+input {
+  accent-color: #c25c19;
+  width: min(22vw, 300px);
+}
+
+output {
+  min-width: 40px;
+}
+
+[hidden] {
+  display: none;
+}
+
+.labels {
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  padding-block: 9px;
+}
+
+.labels span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.labels span:before {
+  content: "";
+  background: #677084;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.labels span:last-child:before {
+  background: #e8823a;
+}
+
+em {
+  color: #596272;
+  font-weight: 400;
+  letter-spacing: 0;
+  font-style: normal;
+}
+
+#viewport {
+  flex: 1;
+  overflow: auto;
+  min-height: 0;
+  padding: 16px;
+  scrollbar-gutter: stable;
+  overscroll-behavior: contain;
+}
+
+#stage {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  width: min(100%, calc(2 * var(--width) + 16px));
+  margin: auto;
+  position: relative;
+  align-items: start;
+}
+
+img {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+  pointer-events: none;
+}
+
+#stage.single {
+  grid-template-columns: 100%;
+  width: min(100%, var(--width));
+  gap: 0;
+  isolation: isolate;
+}
+
+.single img {
+  grid-area: 1 / 1;
+}
+
+.wipe #after {
+  clip-path: inset(0 0 0 var(--cut));
+}
+
+.fade #after {
+  opacity: var(--alpha);
+}
+
+.difference {
+  background: #000;
+}
+
+.difference #after {
+  mix-blend-mode: difference;
+}
+
+.wipe {
+  touch-action: pan-y;
+  cursor: ew-resize;
+}
+
+.wipe #line {
+  position: absolute;
+  inset: 0 auto 0 var(--cut);
+  width: 2px;
+  background: #ff923f;
+  box-shadow: 0 0 0 1px #23262a77;
+  transform: translateX(-1px);
+}
+
+.wipe #line:before {
+  content: "‹ ›";
+  position: absolute;
+  top: 44px;
+  left: -18px;
+  border-radius: 50%;
+  width: 38px;
+  line-height: 38px;
+  text-align: center;
+  background: #20242b;
+  color: white;
+  font-size: 20px;
+  box-shadow: 0 0 0 2px white;
+}
+
+#stage.actual {
+  width: calc(2 * var(--width) + 16px);
+}
+
+#stage.actual.single {
+  width: var(--width);
+}
+
+footer {
+  padding: 2px 20px 8px;
+  color: #505a68;
+  font-size: 13px;
+}
+
+#stats {
+  margin-left: auto;
+}
+
+@media (max-width: 740px) {
+  header,
+  nav,
+  footer,
+  .labels {
+    padding: 7px 8px;
+    gap: 5px;
+  }
+  button,
+  select {
+    font-size: 12px;
+    padding: 7px;
+  }
+  header b,
+  small {
+    display: none;
+  }
+  #screen {
+    width: 100%;
+  }
+  #viewport {
+    padding: 6px;
+  }
+  #stage {
+    gap: 4px;
+  }
+  #slider {
+    margin: 0;
+  }
+  input {
+    width: 38vw;
+  }
+  em {
+    font-size: 10px;
+  }
+}
+
+#themes {
+  margin: 0;
+  display: inline-flex;
+  border: 1px solid #59616a;
+  border-radius: 10px;
+  padding: 2px;
+  gap: 2px;
+}
+
+#themes button {
+  color: white;
+  background: transparent;
+  border: 0;
+}
+
+#themes button[aria-pressed="true"] {
+  background: white;
+  color: #1c2128;
+  font-weight: 600;
+}
+
+#themes button:hover {
+  box-shadow: inset 0 0 0 1px #e8823a;
+}
+
+#last {
+  padding: 5px 20px;
+  font-size: 13px;
+  background: #fff2df;
+  max-height: 70px;
+  overflow: auto;
+  white-space: pre-wrap;
+}
+
+/* Оценка и комментарий к выбранной паре. */
+
+#review {
+  background: white;
+  border-top: 1px solid #ccd1d6;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+#review label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  padding: 9px 10px;
+  border: 1px solid #c8cdd3;
+  border-radius: 8px;
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+#review input {
+  width: 17px;
+  height: 17px;
+  margin: 0;
+  accent-color: #28715e;
+}
+
+#review #fix {
+  accent-color: #b73d2b;
+}
+
+#review label:has(#ok:checked) {
+  background: #e2f6ec;
+  color: #15523f;
+  border-color: #339777;
+}
+
+#review label:has(#fix:checked) {
+  background: #ffede8;
+  color: #8f2e21;
+  border-color: #cb7660;
+}
+
+#review textarea {
+  font: inherit;
+  flex: 1;
+  min-width: 120px;
+  padding: 8px 10px;
+  resize: vertical;
+  border: 1px solid #abb3bd;
+  border-radius: 8px;
+}
+
+#review button {
+  background: #215e50;
+  color: white;
+  border-color: #215e50;
+  font-weight: 600;
+}
+
+#review button:hover {
+  background: #174537;
+}
+
+#review button:disabled {
+  opacity: 0.55;
+}
+
+#status {
+  font-size: 12px;
+  color: #516072;
+  max-width: 210px;
+}
+
+#filter {
+  margin-left: auto;
+}
+
+@media (max-width: 900px) {
+  #review {
+    flex-wrap: wrap;
+    padding: 6px;
+    gap: 5px;
+  }
+  #review textarea {
+    flex-basis: 100%;
+  }
+  #review label {
+    padding: 5px;
+    font-size: 12px;
+  }
+  #status {
+    max-width: none;
+  }
+  #filter {
+    margin-left: 0;
+  }
+  footer {
+    font-size: 11px;
+  }
+}

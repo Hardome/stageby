@@ -14,7 +14,7 @@ function InputGroup({ className, ...properties }: React.ComponentProps<'div'>) {
       className={cn(
         [
           'group/input-group relative flex h-8 w-full min-w-0 items-center rounded-(--radius-control) border',
-          'border-input bg-control-background transition-colors outline-none',
+          'border-control-border bg-control-background transition-colors outline-none',
           'in-data-[slot=combobox-content]:focus-within:border-inherit',
           'in-data-[slot=combobox-content]:focus-within:ring-0',
           'has-[>[data-align=block-end]]:h-auto has-[>[data-align=block-start]]:h-auto',
@@ -23,9 +23,9 @@ function InputGroup({ className, ...properties }: React.ComponentProps<'div'>) {
           'has-[[data-slot=input-group-control]:focus-visible]:border-ring',
           'has-disabled:bg-input/50 has-[[data-slot][aria-invalid=true]]:border-destructive',
           'has-disabled:opacity-50 has-[[data-slot=input-group-control]:focus-visible]:ring-3',
-          'has-[[data-slot=input-group-control]:focus-visible]:ring-ring/50',
+          'has-[[data-slot=input-group-control]:focus-visible]:ring-ring',
           'has-[[data-slot][aria-invalid=true]]:ring-3',
-          'has-[[data-slot][aria-invalid=true]]:ring-destructive/20 dark:bg-input/30',
+          'has-[[data-slot][aria-invalid=true]]:ring-destructive/20',
           'dark:has-disabled:bg-input/80',
           'dark:has-[[data-slot][aria-invalid=true]]:ring-destructive/40',
           'has-[>[data-align=block-end]]:[&>input]:pt-3',

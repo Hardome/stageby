@@ -8,6 +8,7 @@
     "pnpm": ">=11.0.0"
   },
   "scripts": {
+    "visual:check": "biome check scripts/visual && eslint scripts/visual --max-warnings=0 && stylelint \"scripts/visual/**/*.css\" && tsc -p tsconfig.node.json && node --test scripts/visual/review.test.mjs && cspell --config ../cspell.config.yaml \"scripts/visual/**/*.{js,mjs,ts,html,css}\"",
     "dev": "vite",
     "build": "pnpm run codegen && tsc -b && vite build",
     "check": "pnpm run lint && pnpm run typecheck && pnpm run test && pnpm run build",
@@ -19,9 +20,9 @@
     "lint": "concurrently -n biome,eslint,styles,fsd,spell \"pnpm run lint:biome\" \"pnpm run lint:eslint\" \"pnpm run lint:styles\" \"pnpm run lint:fsd\" \"pnpm run lint:spell\"",
     "lint:biome": "biome check --write --unsafe --no-errors-on-unmatched .",
     "lint:eslint": "eslint . --fix --cache --cache-strategy content --cache-location node_modules/.cache/eslint/.eslintcache --max-warnings=0",
-    "lint:styles": "stylelint \"src/**/*.css\" --fix --allow-empty-input",
+    "lint:styles": "stylelint \"src/**/*.css\" \"scripts/visual/**/*.css\" --fix --allow-empty-input",
     "lint:fsd": "steiger ./src",
-    "lint:spell": "cspell --config ../cspell.config.yaml \"src/**/*.{ts,tsx,css}\" \"tests/**/*.{ts,tsx}\" \"*.{ts,js,json}\"",
+    "lint:spell": "cspell --config ../cspell.config.yaml \"src/**/*.{ts,tsx,css}\" \"tests/**/*.{ts,tsx}\" \"scripts/visual/**/*.{js,mjs,ts,html,css}\" \"*.{ts,js,json}\"",
     "typecheck": "tsc -b",
     "test": "vitest run --passWithNoTests",
     "test:watch": "vitest",
@@ -81,6 +82,8 @@
     "jsdom": "30.1.3",
     "knip": "6.42.1",
     "kubb": "5.12.1",
+    "playwright": "1.66.1",
+    "pngjs": "7.0.0",
     "shadcn": "4.22.1",
     "steiger": "0.8.0",
     "stylelint": "17.16.0",

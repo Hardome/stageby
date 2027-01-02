@@ -60,7 +60,7 @@ export function ProjectDocument({ fileId, number, action }: Readonly<ProjectDocu
           {pending ? (
             <Spinner data-icon="inline-start" />
           ) : (
-            <FileTextIcon data-icon="inline-start" className="text-primary-text" />
+            <FileTextIcon data-icon="inline-start" className="text-primary" />
           )}
           <span className="flex min-w-0 flex-1 flex-col gap-1">
             <span className="font-semibold">Документ {number}</span>

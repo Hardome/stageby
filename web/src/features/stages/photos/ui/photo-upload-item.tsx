@@ -26,7 +26,7 @@ export function PhotoUploadItem({ item, disabled, onRetry, onRemove }: Readonly<
             }[item.status]
           }
         </p>
-        {item.error && <p className="text-sm wrap-anywhere text-destructive">{item.error}</p>}
+        {item.error && <p className="text-sm wrap-anywhere text-destructive-text">{item.error}</p>}
       </div>
       {item.status === 'failed' && (
         <Button variant="outline" size="sm" disabled={disabled} onClick={onRetry}>

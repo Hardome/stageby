@@ -17,13 +17,13 @@ const alertVariants = tv({
         '*:data-[slot=alert-description]:text-warning-foreground *:[svg]:text-current',
       ],
       success: [
-        'border-success-border bg-success-subtle text-success',
-        '*:data-[slot=alert-description]:text-success *:[svg]:text-current',
+        'border-success-border bg-success-subtle text-success-subtle-foreground',
+        '*:data-[slot=alert-description]:text-success-subtle-foreground *:[svg]:text-current',
       ],
       default: 'bg-card text-card-foreground',
       destructive: [
-        'border-destructive-border bg-destructive-subtle text-destructive',
-        '*:data-[slot=alert-description]:text-destructive *:[svg]:text-current',
+        'border-destructive-border bg-destructive-subtle text-destructive-subtle-foreground',
+        '*:data-[slot=alert-description]:text-destructive-subtle-foreground *:[svg]:text-current',
       ],
     },
   },

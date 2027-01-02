@@ -9,7 +9,7 @@ export function ProjectDocumentsCardSkeleton() {
       <CardHeader>
         <CardTitle>
           <h2 className="flex items-center gap-2">
-            <FileTextIcon className="size-5 text-primary-text" aria-hidden="true" />
+            <FileTextIcon className="size-5 text-primary" aria-hidden="true" />
             Проект
           </h2>
         </CardTitle>

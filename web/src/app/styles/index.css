@@ -17,9 +17,9 @@
 @theme {
   /* Tailwind theme settings */
   --font-sans: Inter, sans-serif;
-  --font-heading: Inter, sans-serif;
+  --font-heading: var(--font-sans);
   --font-serif: Inter, sans-serif;
-  --font-mono: Inter, sans-serif;
+  --font-mono: ui-monospace, Consolas, monospace;
   --spacing: 0.25rem;
 }
 
@@ -79,7 +79,11 @@
   --color-success-hover: var(--success-hover);
   --color-destructive-subtle: var(--destructive-subtle);
   --color-destructive-border: var(--destructive-border);
-  --color-primary-hover: var(--primary-hover);
+  --color-success-text: var(--success-text);
+  --color-destructive-text: var(--destructive-text);
+  --color-success-subtle-foreground: var(--success-subtle-foreground);
+  --color-destructive-subtle-foreground: var(--destructive-subtle-foreground);
+  --color-primary-content: var(--primary-content);
   --color-primary-text: var(--primary-text);
   --color-control-background: var(--control-background);
   --color-control-border: var(--control-border);

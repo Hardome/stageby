@@ -9,7 +9,7 @@ export function ProjectFinancesSkeleton() {
       <CardHeader className="gap-3">
         <CardTitle>
           <h2 className="flex items-center gap-2">
-            <WalletIcon className="size-5 text-primary-text" aria-hidden="true" />
+            <WalletIcon className="size-5 text-primary" aria-hidden="true" />
             Финансы объекта
           </h2>
         </CardTitle>

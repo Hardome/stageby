@@ -16,6 +16,7 @@ vi.mock('@api/clients/getCurrentUser', () => ({
 }));
 vi.mock('@api/clients/login', () => ({ login: () => ({ unwrap: () => mocks.login() as Promise<unknown> }) }));
 vi.mock('@api/clients/getStage', () => ({ getStage: () => ({ unwrap: () => mocks.stage() as Promise<unknown> }) }));
+vi.mock('../devtools/design-system', () => ({ CatalogPage: () => <div>Каталог компонентов</div> }));
 vi.mock('@widgets/app-header', () => ({ AppHeader: () => null }));
 vi.mock('../devtools/tanstack-router-devtools', () => ({ RouterDevtools: () => null }));
 
@@ -134,6 +135,20 @@ describe('protected route navigation', () => {
     await settle();
 
     expect(container.textContent).toBe(unavailable);
+  });
+
+  it('returns to the catalog section after sign-in', async () => {
+    await mount('/design-system#button');
+
+    expect(router.state.location.pathname).toBe('/login');
+    expect(router.state.location.search).toEqual({ returnTo: '/design-system#button' });
+
+    mocks.user.mockResolvedValue(manager);
+    mocks.login.mockResolvedValue({ user: manager });
+    await submitLogin(container);
+
+    expect(router.state.location.href).toBe('/design-system#button');
+    expect(container.textContent).toContain('Каталог компонентов');
   });
 
   it('retains a protected URL and returns after successful login', async () => {

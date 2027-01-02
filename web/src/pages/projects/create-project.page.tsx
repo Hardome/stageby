@@ -41,7 +41,7 @@ export function CreateProjectPage() {
       <div className="mx-auto flex max-w-6xl flex-col gap-5">
         <header className="flex items-center gap-4">
           <span className="hidden size-13 shrink-0 place-items-center rounded-(--radius-card) border bg-card sm:grid">
-            <HousePlusIcon aria-hidden="true" className="size-6 text-primary-text" />
+            <HousePlusIcon aria-hidden="true" className="size-6 text-primary" />
           </span>
           <div className="flex flex-col gap-2">
             <h1 className="text-2xl font-bold sm:text-3xl">Создание объекта</h1>

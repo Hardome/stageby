@@ -43,7 +43,7 @@ export function StageChecklist({ index, disabled, readOnly, registerErrorGroup }
           aria-describedby={error?.message ? `checklist-${index}-error` : undefined}
           className="flex-none items-center gap-2 text-base text-foreground"
         >
-          <ClipboardListIcon aria-hidden="true" className="size-4 text-primary-text" />
+          <ClipboardListIcon aria-hidden="true" className="size-4 text-primary" />
           <span className="group-aria-expanded/accordion-trigger:hidden">Развернуть чек-лист</span>
           <span className="hidden group-aria-expanded/accordion-trigger:inline">Свернуть чек-лист</span>
         </AccordionTrigger>

@@ -49,7 +49,7 @@ function FieldGroup({ className, ...properties }: React.ComponentProps<'div'>) {
 }
 
 const fieldVariants = tv({
-  base: 'group/field flex w-full gap-2 data-[invalid=true]:text-destructive',
+  base: 'group/field flex w-full gap-2 data-[invalid=true]:text-destructive-text',
   variants: {
     orientation: {
       vertical: 'flex-col *:w-full [&>.sr-only]:w-auto',
@@ -104,7 +104,7 @@ function FieldLabel({ className, ...properties }: React.ComponentProps<typeof La
         'group/field-label peer/field-label flex w-fit gap-2 leading-snug',
         'has-[>[data-slot=field]]:has-[:focus-visible]:border-ring',
         'has-[>[data-slot=field]]:has-[:focus-visible]:ring-3',
-        'has-[>[data-slot=field]]:has-[:focus-visible]:ring-ring/50',
+        'has-[>[data-slot=field]]:has-[:focus-visible]:ring-ring',
         'has-[>[data-slot=field]]:rounded-lg has-[>[data-slot=field]]:border',
         'has-data-checked:border-primary/30 has-data-checked:bg-primary/5',
         'has-[>[data-slot=field]]:not-has-[:disabled,[data-disabled]]:hover:bg-muted/50',
@@ -179,7 +179,7 @@ function FieldError({ className, children, ...properties }: React.ComponentProps
     <div
       role="alert"
       data-slot="field-error"
-      className={cn('text-sm font-normal text-destructive', className)}
+      className={cn('text-sm font-normal text-destructive-text', className)}
       {...properties}
     >
       {children}

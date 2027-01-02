@@ -16,7 +16,7 @@ export function ProjectStageCardSkeleton() {
             </CardTitle>
           </div>
           <div className="flex shrink-0 flex-col items-end gap-2">
-            <ArrowUpRightIcon className="size-4 text-primary-text" aria-hidden="true" />
+            <ArrowUpRightIcon className="size-4 text-primary" aria-hidden="true" />
             <Skeleton className="h-6 w-20" />
           </div>
         </div>

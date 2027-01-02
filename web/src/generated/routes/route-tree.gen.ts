@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './../../app/routes/__root';
 import { Route as AuthRouteImport } from './../../app/routes/_auth';
+import { Route as DesignSystemRouteImport } from './../../app/routes/design-system';
 import { Route as AuthIndexRouteImport } from './../../app/routes/_auth/index';
 import { Route as AuthMyStagesRouteImport } from './../../app/routes/_auth/my-stages';
 import { Route as AuthUsersRouteImport } from './../../app/routes/_auth/users';
@@ -27,6 +28,11 @@ import { Route as AuthStagesStageIdChecklistItemIdPhotosRouteImport } from './..
 
 const AuthRoute = AuthRouteImport.update({
   id: '/_auth',
+  getParentRoute: () => rootRouteImport,
+} as any);
+const DesignSystemRoute = DesignSystemRouteImport.update({
+  id: '/design-system',
+  path: '/design-system',
   getParentRoute: () => rootRouteImport,
 } as any);
 const AuthIndexRoute = AuthIndexRouteImport.update({
@@ -105,6 +111,7 @@ const AuthStagesStageIdChecklistItemIdPhotosRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof AuthIndexRoute;
+  '/design-system': typeof DesignSystemRoute;
   '/my-stages': typeof AuthMyStagesRoute;
   '/users': typeof AuthUsersRouteWithChildren;
   '/password-reset': typeof PublicPasswordResetRoute;
@@ -120,6 +127,7 @@ export interface FileRoutesByFullPath {
   '/stages/$stageId/checklist/$itemId/photos': typeof AuthStagesStageIdChecklistItemIdPhotosRoute;
 }
 export interface FileRoutesByTo {
+  '/design-system': typeof DesignSystemRoute;
   '/my-stages': typeof AuthMyStagesRoute;
   '/password-reset': typeof PublicPasswordResetRoute;
   '/': typeof AuthIndexRoute;
@@ -137,6 +145,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport;
   '/_auth': typeof AuthRouteWithChildren;
+  '/design-system': typeof DesignSystemRoute;
   '/_auth/my-stages': typeof AuthMyStagesRoute;
   '/_auth/users': typeof AuthUsersRouteWithChildren;
   '/_public/password-reset': typeof PublicPasswordResetRoute;
@@ -156,6 +165,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath;
   fullPaths:
     | '/'
+    | '/design-system'
     | '/my-stages'
     | '/users'
     | '/password-reset'
@@ -171,6 +181,7 @@ export interface FileRouteTypes {
     | '/stages/$stageId/checklist/$itemId/photos';
   fileRoutesByTo: FileRoutesByTo;
   to:
+    | '/design-system'
     | '/my-stages'
     | '/password-reset'
     | '/'
@@ -187,6 +198,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/_auth'
+    | '/design-system'
     | '/_auth/my-stages'
     | '/_auth/users'
     | '/_public/password-reset'
@@ -205,6 +217,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   AuthRoute: typeof AuthRouteWithChildren;
+  DesignSystemRoute: typeof DesignSystemRoute;
   PublicPasswordResetRoute: typeof PublicPasswordResetRoute;
   PublicLoginIndexRoute: typeof PublicLoginIndexRoute;
 }
@@ -216,6 +229,13 @@ declare module '@tanstack/react-router' {
       path: '';
       fullPath: '/';
       preLoaderRoute: typeof AuthRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    '/design-system': {
+      id: '/design-system';
+      path: '/design-system';
+      fullPath: '/design-system';
+      preLoaderRoute: typeof DesignSystemRouteImport;
       parentRoute: typeof rootRouteImport;
     };
     '/_auth/': {
@@ -364,6 +384,7 @@ const AuthRouteWithChildren = AuthRoute._addFileChildren(AuthRouteChildren);
 
 const rootRouteChildren: RootRouteChildren = {
   AuthRoute: AuthRouteWithChildren,
+  DesignSystemRoute: DesignSystemRoute,
   PublicPasswordResetRoute: PublicPasswordResetRoute,
   PublicLoginIndexRoute: PublicLoginIndexRoute,
 };
