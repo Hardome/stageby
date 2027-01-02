@@ -28,7 +28,7 @@ export function ProjectStageNavigation({
             </span>
             <span className="min-w-0 flex-1 truncate text-left text-sm font-semibold">{stage.title}</span>
             {stage.hasError && (
-              <CircleAlertIcon aria-hidden="true" data-icon="inline-end" className="text-destructive" />
+              <CircleAlertIcon aria-hidden="true" data-icon="inline-end" className="text-destructive-text" />
             )}
           </Button>
         </li>

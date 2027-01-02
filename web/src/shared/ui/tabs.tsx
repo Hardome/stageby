@@ -23,7 +23,10 @@ function TabsTrigger({ className, ...properties }: Readonly<TabsPrimitive.Tab.Pr
       className={cn(
         'flex min-w-0 flex-1 items-center justify-center rounded-lg px-2 py-2 text-center text-sm font-medium',
         'transition-colors outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring',
-        'disabled:pointer-events-none disabled:opacity-50 data-active:bg-background data-active:text-foreground',
+        'disabled:pointer-events-none disabled:opacity-50 data-active:bg-card',
+        'data-active:font-semibold data-active:text-foreground',
+        'data-active:inset-ring data-active:inset-ring-control-border',
+        'dark:data-active:bg-background dark:data-active:font-medium dark:data-active:inset-ring-0',
         className,
       )}
       {...properties}

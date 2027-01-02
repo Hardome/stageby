@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Stageby · Сравнение экранов</title>
+    <!-- styles -->
+  </head>
+  <body>
+    <main>
+      <header>
+        <b>Stageby<i>.</i></b><small id="base">Сравнение</small>
+        <select id="screen" aria-label="Страница"></select>
+        <fieldset id="themes" aria-label="Тема">
+          <button type="button" data-theme="light">☀ Светлая</button>
+          <button type="button" data-theme="dark">☾ Тёмная</button>
+        </fieldset>
+        <input type="hidden" id="theme" value="dark">
+        <select id="width" aria-label="Ширина экрана">
+          <option>390</option>
+          <option>768</option>
+          <option>1024</option>
+          <option selected>1440</option>
+        </select>
+        <span
+          ><button type="button" id="prev" aria-label="Предыдущий экран">←</button>
+          <output id="number"></output>
+          <button type="button" id="next" aria-label="Следующий экран">→</button></span
+        >
+      </header>
+      <nav>
+        <button type="button" data-mode="pair" aria-pressed="true">Рядом</button>
+          <button type="button" data-mode="wipe">Шторка</button>
+          <button type="button" data-mode="fade">Наложение</button>
+          <button type="button" data-mode="difference">Разница</button>
+        <div id="slider" hidden>
+          <span id="label">Граница</span><input id="range" type="range" aria-labelledby="label" value="50">
+          <output id="value" for="range"></output>
+        </div>
+        <select id="filter" aria-label="Фильтр по оценке">
+          <option value="all">Все отличия</option>
+          <option value="reviewed">По вашим замечаниям</option>
+          <option value="pending">Без оценки</option>
+          <option value="fix">Нужно исправить</option>
+          <option value="ok">Всё нормально</option>
+          <option value="comments">С замечаниями</option>
+        </select>
+        <button type="button" id="zoom" aria-pressed="false">Масштаб 1:1</button>
+      </nav>
+      <div class="labels">
+        <span>ДО · main {{base}} <em id="sizeA"></em></span>
+        <span>ПОСЛЕ · рабочая копия <em id="sizeB"></em></span>
+      </div>
+      <div id="viewport">
+        <div id="stage">
+          <img id="before" alt="До изменений"><img id="after" alt="После изменений">
+          <div id="line"></div>
+        </div>
+      </div>
+      <div id="last" hidden></div>
+      <section id="review" aria-label="Замечания по снимку">
+        <label><input type="checkbox" id="ok">Всё нормально</label>
+        <label><input type="checkbox" id="fix">Нужно исправить</label>
+        <textarea
+          id="comment"
+          rows="2"
+          placeholder="Замечание к этой паре снимков…"
+          aria-label="Замечание к этой паре снимков"
+        ></textarea>
+        <button type="button" id="export" title="Записать stageby-review.json рядом с HTML">Сохранить</button>
+        <span id="status" role="status"></span>
+      </section>
+      <footer>
+        <span id="title" aria-live="polite">Загрузка изображений…</span>
+        <span id="progress" style="margin-left: auto"></span>
+        <strong id="stats" style="margin-left: 0"></strong>
+      </footer>
+    </main>
+    <!-- scripts -->
+  </body>
+</html>

@@ -34,7 +34,7 @@ export function StageEditor({
     <FieldGroup className="gap-4 pb-3">
       <FieldSet>
         <FieldLegend className="flex items-center gap-2">
-          <CalendarDaysIcon aria-hidden="true" className="size-4 text-primary-text" />
+          <CalendarDaysIcon aria-hidden="true" className="size-4 text-primary" />
           Сроки и ответственный
         </FieldLegend>
         <FieldGroup className="grid min-w-0 grid-cols-1 gap-4 md:grid-cols-2">
@@ -75,7 +75,7 @@ export function StageEditor({
       <Separator />
       <FieldSet>
         <FieldLegend className="flex items-center gap-2">
-          <WalletIcon aria-hidden="true" className="size-4 text-primary-text" />
+          <WalletIcon aria-hidden="true" className="size-4 text-primary" />
           Плановый бюджет
         </FieldLegend>
         <FieldGroup className="grid min-w-0 gap-4 md:grid-cols-2">

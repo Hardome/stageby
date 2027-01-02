@@ -7,6 +7,8 @@
     "pnpm": ">=11.0.0"
   },
   "scripts": {
+    "visual": "pnpm --dir web exec node scripts/visual/cli.mjs",
+    "visual:install": "pnpm --dir web exec playwright install chromium --only-shell",
     "bootstrap": "node ./scripts/bootstrap.mjs",
     "check": "pnpm --dir contracts run build && pnpm --dir api run check && pnpm --dir web run check",
     "codegen": "pnpm --dir contracts run generate && pnpm --dir api run codegen && pnpm --dir web run codegen",

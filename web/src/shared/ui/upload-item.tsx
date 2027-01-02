@@ -29,7 +29,7 @@ export function UploadItem<T extends UploadItemModel>({
   return (
     <li className="flex min-w-0 flex-wrap items-center gap-3 rounded-(--radius-control) border p-3">
       {item.status === 'uploading' && <Spinner />}
-      {item.status === 'uploaded' && <FileCheckIcon aria-hidden="true" className="size-5 shrink-0 text-success" />}
+      {item.status === 'uploaded' && <FileCheckIcon aria-hidden="true" className="size-5 shrink-0 text-success-text" />}
       {item.status === 'failed' && <FileTextIcon aria-hidden="true" className="size-5 shrink-0" />}
       <div className="min-w-0 flex-1">
         {onOpen ? (
@@ -44,11 +44,15 @@ export function UploadItem<T extends UploadItemModel>({
         ) : (
           <p className="font-medium wrap-anywhere">{item.file.name}</p>
         )}
-        <p className="text-sm text-muted-foreground">
+        <p
+          className={
+            item.status === 'failed' ? 'text-sm font-semibold text-destructive-text' : 'text-sm text-muted-foreground'
+          }
+        >
           {item.file.size !== undefined && `${(item.file.size / 1024 / 1024).toFixed(1)} МБ · `}
           {{ uploading: 'Загрузка…', uploaded: 'Загружен', failed: 'Ошибка загрузки' }[item.status]}
         </p>
-        {item.error && <p className="text-sm wrap-anywhere text-destructive">{item.error}</p>}
+        {item.error && <p className="text-sm font-medium wrap-anywhere text-destructive-text">{item.error}</p>}
       </div>
       <Button
         type="button"

@@ -55,7 +55,7 @@ export function WorkPaymentList({ payments, editable, showComments, onAction }: 
               <Button
                 variant="ghost"
                 size="icon-sm"
-                className="text-muted-foreground hover:text-destructive"
+                className="text-muted-foreground hover:text-destructive-text"
                 aria-label="Удалить платёж"
                 title="Удалить платёж"
                 onClick={() => onAction({ kind: 'delete-payment', payment })}

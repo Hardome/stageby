@@ -18,7 +18,7 @@ export function PasswordResetPage() {
           <PasswordResetForm />
         </CardContent>
         <CardFooter>
-          <Button variant="link" nativeButton={false} render={<Link to="/login" />}>
+          <Button className="text-primary" variant="link" nativeButton={false} render={<Link to="/login" />}>
             Вернуться ко входу
           </Button>
         </CardFooter>

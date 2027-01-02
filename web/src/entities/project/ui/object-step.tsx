@@ -32,7 +32,7 @@ export function ObjectStep({
     <FieldGroup className="gap-4">
       <FieldSet>
         <FieldLegend className="flex items-center gap-2">
-          <MapPinIcon aria-hidden="true" className="size-4 text-primary-text" />
+          <MapPinIcon aria-hidden="true" className="size-4 text-primary" />
           Клиент и адрес
         </FieldLegend>
         <ProjectField
@@ -64,7 +64,7 @@ export function ObjectStep({
       <Separator />
       <FieldSet>
         <FieldLegend className="flex items-center gap-2">
-          <CalendarDaysIcon aria-hidden="true" className="size-4 text-primary-text" />
+          <CalendarDaysIcon aria-hidden="true" className="size-4 text-primary" />
           Сроки проекта
         </FieldLegend>
         <FieldGroup className="grid min-w-0 grid-cols-1 gap-4 md:grid-cols-2">

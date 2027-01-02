@@ -14,6 +14,21 @@ export default defineConfig(
     ignores: ['dist/**', 'node_modules/**', 'src/generated/**', 'coverage/**'],
   },
   {
+    files: ['scripts/visual/**/*.{js,mjs,ts}'],
+    extends: [js.configs.recommended],
+    languageOptions: { globals: globals.nodeBuiltin },
+    rules: { ...biomeOwnedEslintRules, 'max-len': ['error', { code: 120, tabWidth: 2 }] },
+  },
+  {
+    files: ['scripts/visual/client.js'],
+    languageOptions: { globals: globals.browser },
+  },
+  {
+    files: ['scripts/visual/**/*.ts'],
+    extends: [...tseslint.configs.recommendedTypeChecked],
+    languageOptions: { parserOptions: { projectService: true, tsconfigRootDir: import.meta.dirname } },
+  },
+  {
     files: ['src/**/*.{ts,tsx}', 'tests/**/*.{ts,tsx}'],
     extends: [
       js.configs.recommended,

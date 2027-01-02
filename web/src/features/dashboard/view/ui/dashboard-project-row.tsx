@@ -34,7 +34,7 @@ export function DashboardProjectRow({ project, today }: Readonly<DashboardProjec
             </span>
             <span className="text-xs leading-relaxed wrap-anywhere text-muted-foreground">{project.address}</span>
           </span>
-          <ArrowUpRightIcon className="mt-0.5 size-4 shrink-0 text-primary-text" aria-hidden="true" />
+          <ArrowUpRightIcon className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
         </Link>
       </TableCell>
       <TableCell className="max-w-64 whitespace-normal">

@@ -17,5 +17,5 @@
     "skipLibCheck": true,
     "types": ["node"]
   },
-  "include": ["*.config.ts", "*.config.js"]
+  "include": ["*.config.ts", "*.config.js", "scripts/visual/fixtures.ts"]
 }

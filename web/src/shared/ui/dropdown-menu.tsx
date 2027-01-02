@@ -96,12 +96,12 @@ function DropdownMenuItem({
         'focus:text-accent-foreground',
         'not-data-[variant=destructive]:focus:**:text-accent-foreground',
         'data-inset:pl-7 data-disabled:pointer-events-none',
-        'data-[variant=destructive]:text-destructive data-disabled:opacity-50',
+        'data-[variant=destructive]:text-destructive-text data-disabled:opacity-50',
         'data-[variant=destructive]:focus:bg-destructive/10',
-        'data-[variant=destructive]:focus:text-destructive',
+        'data-[variant=destructive]:focus:text-destructive-text',
         'dark:data-[variant=destructive]:focus:bg-destructive/20',
         "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
-        'data-[variant=destructive]:*:[svg]:text-destructive',
+        'data-[variant=destructive]:*:[svg]:text-destructive-text',
         className,
       )}
       {...properties}

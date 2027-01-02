@@ -26,7 +26,7 @@ export function ProjectDateField({ name, label, required, ...properties }: Reado
         <Field className="min-w-0" data-invalid={Boolean(error)} data-disabled={properties.disabled}>
           <FieldLabel id={`${id}-label`} htmlFor={id}>
             {label}
-            {required && <span className="text-destructive">*</span>}
+            {required && <span className="text-destructive-text">*</span>}
           </FieldLabel>
           <DatePicker
             {...field}

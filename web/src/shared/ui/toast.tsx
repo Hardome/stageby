@@ -38,9 +38,9 @@ function ToastList() {
                 'pointer-events-auto flex gap-3 rounded-lg border bg-popover p-3',
                 item.description ? 'items-start' : 'items-center',
                 'text-popover-foreground shadow-lg data-[type=error]:border-destructive-border',
-                'data-[type=error]:bg-destructive-subtle data-[type=error]:text-destructive',
+                'data-[type=error]:bg-destructive-subtle data-[type=error]:text-destructive-subtle-foreground',
                 'data-[type=success]:border-success-border data-[type=success]:bg-success-subtle',
-                'data-[type=success]:text-success',
+                'data-[type=success]:text-success-subtle-foreground',
                 '[transform:translateX(var(--toast-swipe-movement-x))_translateY(var(--toast-swipe-movement-y))]',
               )}
             >

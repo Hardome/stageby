@@ -52,7 +52,7 @@ export function ProjectStageCard({ stage, number, today }: Readonly<ProjectStage
             <div className="flex shrink-0 flex-col items-end gap-2">
               <ArrowUpRightIcon
                 className={cn([
-                  'size-4 text-primary-text transition-transform duration-200',
+                  'size-4 text-primary transition-transform duration-200',
                   'group-hover:translate-x-0.5 group-hover:-translate-y-0.5',
                   'group-focus-visible:translate-x-0.5 group-focus-visible:-translate-y-0.5',
                 ])}

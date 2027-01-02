@@ -68,10 +68,7 @@ export function UsersList({ search, onFilterChange, onPageChange }: Readonly<Use
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h1 className="text-2xl font-bold">Пользователи</h1>
-          <p className="text-sm text-muted-foreground">Сотрудники, роли и доступ к системе</p>
-        </div>
+        <h1 className="text-2xl font-bold">Пользователи</h1>
         <Button className="min-h-11" nativeButton={false} render={<Link to="/users/new" search={search} />}>
           <PlusIcon data-icon="inline-start" />
           Создать пользователя

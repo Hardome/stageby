@@ -27,7 +27,7 @@ export function DashboardProjectCard({ project, today }: Readonly<DashboardProje
               className="group flex items-start justify-between gap-4 rounded-sm focus-visible:outline-ring"
             >
               <span className="wrap-anywhere underline-offset-4 group-hover:underline">{project.ownerName}</span>
-              <ArrowUpRightIcon className="mt-0.5 size-5 shrink-0 text-primary-text" aria-hidden="true" />
+              <ArrowUpRightIcon className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden="true" />
             </Link>
           </h3>
         </CardTitle>

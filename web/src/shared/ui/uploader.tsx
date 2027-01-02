@@ -90,7 +90,7 @@ export function Uploader<T extends UploadItemModel>({
               'flex items-center gap-3 rounded-(--radius-control) border border-dashed p-5',
               compact ? 'min-h-24 flex-row text-left' : 'min-h-32 flex-col justify-center text-center',
               'text-sm outline-none',
-              'focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50',
+              'focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring',
               !disabled && 'cursor-pointer hover:bg-muted',
               isDragActive && 'border-ring bg-muted',
               (isDragReject || Boolean(error)) && 'border-destructive',
